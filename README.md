@@ -2,7 +2,7 @@
 
 Browse real museum artworks, pick a print size and order art prints for your home.
 
-**Team:** _Your name_ (add your partner here if you work in a pair)
+**Full name:** Zhanuzak Gauhar
 
 ## API
 
@@ -14,15 +14,15 @@ The museum sells no prints, so each price is worked out from the artwork id and 
 
 | Home | Product | Cart | Checkout |
 |---|---|---|---|
-| ![](Screenshots/home.png) | ![](Screenshots/detail.png) | ![](Screenshots/cart.png) | ![](Screenshots/checkout.png) |
+| ![](Screenshots/home.png) | ![](Screenshots/detail-page.png) | ![](Screenshots/cart.png) | ![](Screenshots/checkout.png) |
 
 | Art styles | Style list | Favorites | Profile | Edit profile |
 |---|---|---|---|---|
-| ![](Screenshots/styles.png) | ![](Screenshots/list.png) | ![](Screenshots/favorites.png) | ![](Screenshots/profile.png) | ![](Screenshots/edit-profile.png) |
+| ![](Screenshots/art-styles.png) | ![](Screenshots/abstract-menu.png) | ![](Screenshots/favorites.png) | ![](Screenshots/profile.png) | ![](Screenshots/edit-profile.png) |
 
-| Loading | Error |
+| Loading | First-page |
 |---|---|
-| ![](Screenshots/loading.png) | ![](Screenshots/error.png) |
+| ![](Screenshots/loading.png) | ![](Screenshots/first-page.png) |
 
 ## Swift packages
 
