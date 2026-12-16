@@ -1,13 +1,11 @@
 import UIKit
 
-/// Custom delegate: sends what the user did on the detail screen back to the screen that opened it.
 @MainActor
 protocol ArtworkDetailViewControllerDelegate: AnyObject {
     func artworkDetail(_ controller: ArtworkDetailViewController, didAddToBag item: CartItem)
     func artworkDetail(_ controller: ArtworkDetailViewController, didChangeFavoriteFor artwork: Artwork)
 }
 
-/// The product page: the full artwork, print size picker and "Add to bag".
 final class ArtworkDetailViewController: UIViewController {
 
     // MARK: - Outlets
@@ -24,7 +22,6 @@ final class ArtworkDetailViewController: UIViewController {
 
     // MARK: - Properties
 
-    /// Set by the presenting screen (data passed forward).
     var artwork: Artwork?
     weak var delegate: ArtworkDetailViewControllerDelegate?
 

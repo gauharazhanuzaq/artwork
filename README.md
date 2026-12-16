@@ -16,9 +16,13 @@ The museum sells no prints, so each price is worked out from the artwork id and 
 |---|---|---|---|
 | ![](Screenshots/home.png) | ![](Screenshots/detail.png) | ![](Screenshots/cart.png) | ![](Screenshots/checkout.png) |
 
-| Art styles | Style list | Favorites | Loading | Error |
+| Art styles | Style list | Favorites | Profile | Edit profile |
 |---|---|---|---|---|
-| ![](Screenshots/styles.png) | ![](Screenshots/list.png) | ![](Screenshots/favorites.png) | ![](Screenshots/loading.png) | ![](Screenshots/error.png) |
+| ![](Screenshots/styles.png) | ![](Screenshots/list.png) | ![](Screenshots/favorites.png) | ![](Screenshots/profile.png) | ![](Screenshots/edit-profile.png) |
+
+| Loading | Error |
+|---|---|
+| ![](Screenshots/loading.png) | ![](Screenshots/error.png) |
 
 ## Swift packages
 
@@ -29,11 +33,12 @@ The museum sells no prints, so each price is worked out from the artwork id and 
 ## How it is built
 
 - **Stack:** Swift + UIKit, Storyboard + Auto Layout (no constraints in code), iOS 17+.
-- **Screens:** Tab bar (Explore, Art styles) → Home → Product (modal) / Cart (push) → Checkout (modal);
-  Art styles → Artwork list (segue) → Product (push); Home ♥ → Favorites.
+- **Screens:** Tab bar (Explore, Art styles, Profile) → Home → Product (modal) / Cart (push) → Checkout (modal);
+  Art styles → Artwork list (segue) → Product (push); Home ♥ → Favorites;
+  Profile → Edit profile (modal), Favorites, Bag.
 - **Data forward:** `prepare(for:sender:)` (style → list), properties set before push or present (`artwork`, `source`, `summary`).
 - **Data back:** custom delegates `ArtworkDetailViewControllerDelegate` (add to bag, favorite changed) and
-  `CartItemCellDelegate` (+/− quantity); closure `onOrderPlaced` (checkout → cart).
+  `CartItemCellDelegate` (+/− quantity), `EditProfileViewControllerDelegate` (saved profile); closure `onOrderPlaced` (checkout → cart).
 - **Networking:** `APIClient` (URLSession + Codable, generic, result delivered on the main thread) → `ArtworkService`
   (behind the `ArtworkServicing` protocol). No networking code in view controllers. `CodingKeys` map
   `creation_date` → `creationDate` and `description` → `summary`.
@@ -41,7 +46,7 @@ The museum sells no prints, so each price is worked out from the artwork id and 
   `StatefulViewController` (activity indicator, message and *Try again* button).
 - **Models are structs** (`Artwork`, `CartItem`, `Order`…). Classes are used only where needed:
   view controllers and cells (UIKit subclassing), `StatefulViewController` (inheritance), and
-  `CartStore` / `FavoritesStore` (one shared instance, i.e. identity).
+  `CartStore` / `FavoritesStore` / `ProfileStore` (one shared instance, i.e. identity).
 - **Protocol with several conformances:** `ConfigurableCell`: `HeroCell`, `ArtworkCardCell`, `ArtworkRowCell`,
   `ArtStyleCell`, `CartItemCell`; protocol conformances are split into extensions.
 - **UIKit components:** UILabel, UIButton, UIImageView, UITextField, UISwitch, UISegmentedControl,

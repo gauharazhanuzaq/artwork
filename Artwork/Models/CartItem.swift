@@ -13,7 +13,6 @@ struct CartItem: Codable, Hashable {
         unitPrice * Double(quantity)
     }
 
-    /// "Painting / A4", as in the design.
     var subtitle: String {
         "\(artwork.category) / \(size.rawValue)"
     }

@@ -1,9 +1,5 @@
 import UIKit
 
-/// Base class for screens that load artworks from the API.
-/// It owns the loading / empty / error UI (laid out in each storyboard scene and
-/// connected to these inherited outlets), so that logic is written only once.
-/// A class because it is a UIKit subclass that other screens inherit from.
 class StatefulViewController: UIViewController {
 
     enum DetailPresentation {
@@ -21,13 +17,10 @@ class StatefulViewController: UIViewController {
 
     // MARK: - Methods for subclasses to override
 
-    /// Load (or reload) the screen's data. Called by the Retry button.
     func loadContent() {}
 
-    /// Called after an artwork was added to the bag from the detail screen.
     func cartDidChange() {}
 
-    /// Called after an artwork was saved or removed on the detail screen.
     func favoritesDidChange() {}
 
     // MARK: - State
@@ -65,7 +58,6 @@ class StatefulViewController: UIViewController {
 
     // MARK: - Navigation
 
-    /// Passes the artwork forward to the detail screen and becomes its delegate.
     func showDetail(for artwork: Artwork, presentation: DetailPresentation) {
         let detail = UIStoryboard.main.instantiate(ArtworkDetailViewController.self)
         detail.artwork = artwork

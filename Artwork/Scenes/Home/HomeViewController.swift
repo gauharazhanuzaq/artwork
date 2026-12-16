@@ -1,6 +1,5 @@
 import UIKit
 
-/// "Explore" tab: a hero carousel and two horizontal rows of artworks.
 final class HomeViewController: StatefulViewController {
 
     // MARK: - Outlets
@@ -100,8 +99,9 @@ final class HomeViewController: StatefulViewController {
     // MARK: - Actions
 
     @IBAction private func searchTapped(_ sender: UIBarButtonItem) {
+        let navigations = tabBarController?.viewControllers?.compactMap { $0 as? UINavigationController } ?? []
         guard let tabBarController,
-              let stylesNavigation = tabBarController.viewControllers?.last as? UINavigationController,
+              let stylesNavigation = navigations.first(where: { $0.viewControllers.first is ArtStylesViewController }),
               let styles = stylesNavigation.viewControllers.first as? ArtStylesViewController else { return }
         tabBarController.selectedViewController = stylesNavigation
         styles.focusSearch()

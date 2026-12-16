@@ -1,6 +1,5 @@
 import UIKit
 
-/// The small card in the "Curated for you" and "New this season" rows.
 final class ArtworkCardCell: UICollectionViewCell {
 
     // MARK: - Outlets

@@ -1,6 +1,5 @@
 import UIKit
 
-/// Tells the cart which row's quantity buttons were tapped.
 @MainActor
 protocol CartItemCellDelegate: AnyObject {
     func cartItemCell(_ cell: CartItemCell, didChangeQuantityBy delta: Int)

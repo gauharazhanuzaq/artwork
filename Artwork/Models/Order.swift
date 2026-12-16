@@ -12,7 +12,6 @@ enum PaymentMethod: Int, CaseIterable {
     }
 }
 
-/// Passed forward from the cart to the checkout screen.
 struct CheckoutSummary {
     let itemCount: Int
     let total: Double
@@ -23,7 +22,6 @@ struct CheckoutSummary {
     }
 }
 
-/// Passed back from the checkout screen to the cart.
 struct Order {
     let customerName: String
     let address: String

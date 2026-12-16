@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="oz7-hA-Uzj">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
@@ -69,12 +68,12 @@
                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="sJt-0a-p5E">
                                                             <rect key="frame" x="14" y="12" width="313" height="40"/>
                                                             <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Abstract" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ynr-KP-zKL">
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Abstract" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ynr-KP-zKL">
                                                                     <rect key="frame" x="0.0" y="0.0" width="313" height="21.666666666666668"/>
                                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Expressive shapes and bold color" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1dB-Vm-2uW">
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Expressive shapes and bold color" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1dB-Vm-2uW">
                                                                     <rect key="frame" x="0.0" y="25.666666666666661" width="313" height="14.333333333333332"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="height" constant="14.333333333333332" id="WNM-at-M9R"/>
@@ -525,6 +524,7 @@
                     <connections>
                         <segue destination="vhU-RG-ReV" kind="relationship" relationship="viewControllers" id="tU8-5m-v2g"/>
                         <segue destination="UpS-5O-pBJ" kind="relationship" relationship="viewControllers" id="Fom-20-rTz"/>
+                        <segue destination="prn-nc-001" kind="relationship" relationship="viewControllers" id="prn-sg-002"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hVj-Gj-UKR" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -1285,17 +1285,589 @@
             </objects>
             <point key="canvasLocation" x="-500" y="0.0"/>
         </scene>
+        <!--Profile-->
+        <scene sceneID="prn-sc-001">
+            <objects>
+                <navigationController id="prn-nc-001" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Profile" image="person" catalog="system" id="prn-ti-001"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="prn-nb-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" name="AccentColor"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="prf-vc-001" kind="relationship" relationship="rootViewController" id="prn-sg-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="prn-fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2300" y="1000"/>
+        </scene>
+        <!--Profile-->
+        <scene sceneID="prf-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="ProfileViewController" id="prf-vc-001" customClass="ProfileViewController" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="prf-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-scr-001">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="prf-stk-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="prf-hdr-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-avt-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="GZ" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ini-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                <color key="textColor" name="AccentColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="BrandPink"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="72" id="prc-x-001"/>
+                                                            <constraint firstAttribute="height" constant="72" id="prc-x-002"/>
+                                                            <constraint firstItem="prf-ini-001" firstAttribute="centerX" secondItem="prf-avt-001" secondAttribute="centerX" id="prc-x-003"/>
+                                                            <constraint firstItem="prf-ini-001" firstAttribute="centerY" secondItem="prf-avt-001" secondAttribute="centerY" id="prc-x-004"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="36"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="prf-inf-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Art lover" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-nam-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="email" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-eml-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="prf-edt-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <color key="backgroundColor" name="BrandPinkLight"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="prc-x-005"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                <state key="normal" title="Edit profile">
+                                                    <color key="titleColor" name="AccentColor"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="editProfileTapped:" destination="prf-vc-001" eventType="touchUpInside" id="pra-x-006"/>
+                                                </connections>
+                                            </button>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sts-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc1-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc1-001-s">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-fav-001">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" name="AccentColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Favorites" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc1-001-l">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="BrandPinkLight"/>
+                                                        <constraints>
+                                                            <constraint firstItem="prf-sc1-001-s" firstAttribute="top" secondItem="prf-sc1-001" secondAttribute="top" constant="14" id="prc-x-007"/>
+                                                            <constraint firstAttribute="bottom" secondItem="prf-sc1-001-s" secondAttribute="bottom" constant="14" id="prc-x-008"/>
+                                                            <constraint firstItem="prf-sc1-001-s" firstAttribute="leading" secondItem="prf-sc1-001" secondAttribute="leading" constant="6" id="prc-x-009"/>
+                                                            <constraint firstAttribute="trailing" secondItem="prf-sc1-001-s" secondAttribute="trailing" constant="6" id="prc-x-010"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="12"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc2-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc2-001-s">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-bag-001">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" name="AccentColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="In bag" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc2-001-l">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="BrandPinkLight"/>
+                                                        <constraints>
+                                                            <constraint firstItem="prf-sc2-001-s" firstAttribute="top" secondItem="prf-sc2-001" secondAttribute="top" constant="14" id="prc-x-011"/>
+                                                            <constraint firstAttribute="bottom" secondItem="prf-sc2-001-s" secondAttribute="bottom" constant="14" id="prc-x-012"/>
+                                                            <constraint firstItem="prf-sc2-001-s" firstAttribute="leading" secondItem="prf-sc2-001" secondAttribute="leading" constant="6" id="prc-x-013"/>
+                                                            <constraint firstAttribute="trailing" secondItem="prf-sc2-001-s" secondAttribute="trailing" constant="6" id="prc-x-014"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="12"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc3-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc3-001-s">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ord-001">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" name="AccentColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Orders" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sc3-001-l">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="BrandPinkLight"/>
+                                                        <constraints>
+                                                            <constraint firstItem="prf-sc3-001-s" firstAttribute="top" secondItem="prf-sc3-001" secondAttribute="top" constant="14" id="prc-x-015"/>
+                                                            <constraint firstAttribute="bottom" secondItem="prf-sc3-001-s" secondAttribute="bottom" constant="14" id="prc-x-016"/>
+                                                            <constraint firstItem="prf-sc3-001-s" firstAttribute="leading" secondItem="prf-sc3-001" secondAttribute="leading" constant="6" id="prc-x-017"/>
+                                                            <constraint firstAttribute="trailing" secondItem="prf-sc3-001-s" secondAttribute="trailing" constant="6" id="prc-x-018"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="12"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="My account" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sec-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001-s">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" image="heart" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001-i">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <color key="tintColor" name="AccentColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="22" id="prc-x-028"/>
+                                                                    <constraint firstAttribute="height" constant="22" id="prc-x-029"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Favorites" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001-t">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001-c">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <color key="tintColor" name="AccentColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="12" id="prc-x-030"/>
+                                                                    <constraint firstAttribute="height" constant="16" id="prc-x-031"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw1-001-b">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <connections>
+                                                            <action selector="favoritesTapped:" destination="prf-vc-001" eventType="touchUpInside" id="pra-x-039"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <color key="backgroundColor" name="BrandPinkLight"/>
+                                                <constraints>
+                                                    <constraint firstItem="prf-rw1-001-s" firstAttribute="leading" secondItem="prf-rw1-001" secondAttribute="leading" constant="14" id="prc-x-032"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-rw1-001-s" secondAttribute="trailing" constant="14" id="prc-x-033"/>
+                                                    <constraint firstItem="prf-rw1-001-s" firstAttribute="centerY" secondItem="prf-rw1-001" secondAttribute="centerY" id="prc-x-034"/>
+                                                    <constraint firstItem="prf-rw1-001-b" firstAttribute="top" secondItem="prf-rw1-001" secondAttribute="top" id="prc-x-035"/>
+                                                    <constraint firstItem="prf-rw1-001-b" firstAttribute="leading" secondItem="prf-rw1-001" secondAttribute="leading" id="prc-x-036"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-rw1-001-b" secondAttribute="trailing" id="prc-x-037"/>
+                                                    <constraint firstAttribute="bottom" secondItem="prf-rw1-001-b" secondAttribute="bottom" id="prc-x-038"/>
+                                                    <constraint firstAttribute="height" constant="56" id="prc-x-040"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001-s">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" image="bag" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001-i">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <color key="tintColor" name="AccentColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="22" id="prc-x-041"/>
+                                                                    <constraint firstAttribute="height" constant="22" id="prc-x-042"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Your bag" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001-t">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001-c">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <color key="tintColor" name="AccentColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="12" id="prc-x-043"/>
+                                                                    <constraint firstAttribute="height" constant="16" id="prc-x-044"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="prf-rw2-001-b">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <connections>
+                                                            <action selector="bagTapped:" destination="prf-vc-001" eventType="touchUpInside" id="pra-x-052"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <color key="backgroundColor" name="BrandPinkLight"/>
+                                                <constraints>
+                                                    <constraint firstItem="prf-rw2-001-s" firstAttribute="leading" secondItem="prf-rw2-001" secondAttribute="leading" constant="14" id="prc-x-045"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-rw2-001-s" secondAttribute="trailing" constant="14" id="prc-x-046"/>
+                                                    <constraint firstItem="prf-rw2-001-s" firstAttribute="centerY" secondItem="prf-rw2-001" secondAttribute="centerY" id="prc-x-047"/>
+                                                    <constraint firstItem="prf-rw2-001-b" firstAttribute="top" secondItem="prf-rw2-001" secondAttribute="top" id="prc-x-048"/>
+                                                    <constraint firstItem="prf-rw2-001-b" firstAttribute="leading" secondItem="prf-rw2-001" secondAttribute="leading" id="prc-x-049"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-rw2-001-b" secondAttribute="trailing" id="prc-x-050"/>
+                                                    <constraint firstAttribute="bottom" secondItem="prf-rw2-001-b" secondAttribute="bottom" id="prc-x-051"/>
+                                                    <constraint firstAttribute="height" constant="56" id="prc-x-053"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-adc-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="prf-adr-s">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Shipping address" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-adt-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="No shipping address yet" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-adr-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" name="BrandPinkLight"/>
+                                                <constraints>
+                                                    <constraint firstItem="prf-adr-s" firstAttribute="top" secondItem="prf-adc-001" secondAttribute="top" constant="12" id="prc-x-019"/>
+                                                    <constraint firstAttribute="bottom" secondItem="prf-adr-s" secondAttribute="bottom" constant="12" id="prc-x-020"/>
+                                                    <constraint firstItem="prf-adr-s" firstAttribute="leading" secondItem="prf-adc-001" secondAttribute="leading" constant="14" id="prc-x-021"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-adr-s" secondAttribute="trailing" constant="14" id="prc-x-022"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Settings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-sec-002">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ntc-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ntf-s">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="New arrivals notifications" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ntl-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="prf-swt-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="51" height="31"/>
+                                                                <color key="onTintColor" name="AccentColor"/>
+                                                                <connections>
+                                                                    <action selector="notificationsChanged:" destination="prf-vc-001" eventType="valueChanged" id="pra-x-023"/>
+                                                                </connections>
+                                                            </switch>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" name="BrandPinkLight"/>
+                                                <constraints>
+                                                    <constraint firstItem="prf-ntf-s" firstAttribute="top" secondItem="prf-ntc-001" secondAttribute="top" constant="12" id="prc-x-024"/>
+                                                    <constraint firstAttribute="bottom" secondItem="prf-ntf-s" secondAttribute="bottom" constant="12" id="prc-x-025"/>
+                                                    <constraint firstItem="prf-ntf-s" firstAttribute="leading" secondItem="prf-ntc-001" secondAttribute="leading" constant="14" id="prc-x-026"/>
+                                                    <constraint firstAttribute="trailing" secondItem="prf-ntf-s" secondAttribute="trailing" constant="14" id="prc-x-027"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="ArtHome 1.0" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="prf-ver-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <color key="textColor" systemColor="tertiaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="prf-stk-001" firstAttribute="top" secondItem="prf-scg-001" secondAttribute="top" constant="16" id="prc-x-054"/>
+                                    <constraint firstItem="prf-stk-001" firstAttribute="leading" secondItem="prf-scg-001" secondAttribute="leading" constant="20" id="prc-x-055"/>
+                                    <constraint firstItem="prf-scg-001" firstAttribute="trailing" secondItem="prf-stk-001" secondAttribute="trailing" constant="20" id="prc-x-056"/>
+                                    <constraint firstItem="prf-scg-001" firstAttribute="bottom" secondItem="prf-stk-001" secondAttribute="bottom" constant="24" id="prc-x-057"/>
+                                    <constraint firstItem="prf-stk-001" firstAttribute="width" secondItem="prf-sfg-001" secondAttribute="width" constant="-40" id="prc-x-058"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="prf-scg-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="prf-sfg-001"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="prf-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="prf-scr-001" firstAttribute="top" secondItem="prf-sa-001" secondAttribute="top" id="prc-x-059"/>
+                            <constraint firstItem="prf-scr-001" firstAttribute="leading" secondItem="prf-vw-001" secondAttribute="leading" id="prc-x-060"/>
+                            <constraint firstAttribute="trailing" secondItem="prf-scr-001" secondAttribute="trailing" id="prc-x-061"/>
+                            <constraint firstAttribute="bottom" secondItem="prf-scr-001" secondAttribute="bottom" id="prc-x-062"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Profile" id="prf-ni-001"/>
+                    <connections>
+                        <outlet property="addressLabel" destination="prf-adr-001" id="pro-x-069"/>
+                        <outlet property="bagCountLabel" destination="prf-bag-001" id="pro-x-067"/>
+                        <outlet property="emailLabel" destination="prf-eml-001" id="pro-x-065"/>
+                        <outlet property="favoritesCountLabel" destination="prf-fav-001" id="pro-x-066"/>
+                        <outlet property="initialsLabel" destination="prf-ini-001" id="pro-x-063"/>
+                        <outlet property="nameLabel" destination="prf-nam-001" id="pro-x-064"/>
+                        <outlet property="notificationsSwitch" destination="prf-swt-001" id="pro-x-070"/>
+                        <outlet property="ordersCountLabel" destination="prf-ord-001" id="pro-x-068"/>
+                        <outlet property="versionLabel" destination="prf-ver-001" id="pro-x-071"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="prf-fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3000" y="0.0"/>
+        </scene>
+        <!--Edit profile-->
+        <scene sceneID="edp-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="EditProfileViewController" id="edp-vc-001" customClass="EditProfileViewController" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="edp-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="edp-scr-001">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="edp-stk-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Tell us about you" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-hdl-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="We use these details to fill in checkout for you." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-bdy-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f1-s">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Full name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f1-l">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Jane Doe" textAlignment="natural" minimumFontSize="15" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="edp-ntf-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="prc-x-072"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next" textContentType="name"/>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="edp-vc-001" id="pro-x-073"/>
+                                                        </connections>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f2-s">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f2-l">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="jane@example.com" textAlignment="natural" minimumFontSize="15" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="edp-etf-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="prc-x-074"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress" returnKeyType="next" textContentType="email"/>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="edp-vc-001" id="pro-x-075"/>
+                                                        </connections>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f3-s">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Shipping address" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-f3-l">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Street, city" textAlignment="natural" minimumFontSize="15" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="edp-atf-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="prc-x-076"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="done" textContentType="full-street-address"/>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="edp-vc-001" id="pro-x-077"/>
+                                                        </connections>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="edp-err-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <color key="textColor" systemColor="systemRedColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="edp-stk-001" firstAttribute="top" secondItem="edp-scg-001" secondAttribute="top" constant="16" id="prc-x-080"/>
+                                    <constraint firstItem="edp-stk-001" firstAttribute="leading" secondItem="edp-scg-001" secondAttribute="leading" constant="20" id="prc-x-081"/>
+                                    <constraint firstItem="edp-scg-001" firstAttribute="trailing" secondItem="edp-stk-001" secondAttribute="trailing" constant="20" id="prc-x-082"/>
+                                    <constraint firstItem="edp-scg-001" firstAttribute="bottom" secondItem="edp-stk-001" secondAttribute="bottom" constant="24" id="prc-x-083"/>
+                                    <constraint firstItem="edp-stk-001" firstAttribute="width" secondItem="edp-sfg-001" secondAttribute="width" constant="-40" id="prc-x-084"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="edp-scg-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="edp-sfg-001"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="edp-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="edp-scr-001" firstAttribute="top" secondItem="edp-sa-001" secondAttribute="top" id="prc-x-085"/>
+                            <constraint firstItem="edp-scr-001" firstAttribute="leading" secondItem="edp-vw-001" secondAttribute="leading" id="prc-x-086"/>
+                            <constraint firstAttribute="trailing" secondItem="edp-scr-001" secondAttribute="trailing" id="prc-x-087"/>
+                            <constraint firstAttribute="bottom" secondItem="edp-scr-001" secondAttribute="bottom" id="prc-x-088"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Edit profile" id="edp-ni-001">
+                        <barButtonItem key="leftBarButtonItem" title="Cancel" id="edp-bb1-001">
+                            <connections>
+                                <action selector="cancelTapped:" destination="edp-vc-001" id="pra-x-078"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Save" style="done" id="edp-bb2-001">
+                            <connections>
+                                <action selector="saveTapped:" destination="edp-vc-001" id="pra-x-079"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="addressTextField" destination="edp-atf-001" id="pro-x-091"/>
+                        <outlet property="emailTextField" destination="edp-etf-001" id="pro-x-090"/>
+                        <outlet property="errorLabel" destination="edp-err-001" id="pro-x-092"/>
+                        <outlet property="nameTextField" destination="edp-ntf-001" id="pro-x-089"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="edp-fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3000" y="1000"/>
+        </scene>
     </scenes>
     <resources>
-        <image name="bag" catalog="system" width="128" height="128"/>
-        <image name="chevron.right" catalog="system" width="97" height="128"/>
-        <image name="heart" catalog="system" width="128" height="107"/>
-        <image name="heart.fill" catalog="system" width="128" height="107"/>
-        <image name="magnifyingglass" catalog="system" width="128" height="117"/>
-        <image name="minus" catalog="system" width="128" height="26"/>
-        <image name="plus" catalog="system" width="128" height="113"/>
-        <image name="safari" catalog="system" width="128" height="123"/>
-        <image name="square.grid.2x2" catalog="system" width="128" height="114"/>
+        <image name="bag" catalog="system" width="32" height="32"/>
+        <image name="chevron.right" catalog="system" width="32" height="32"/>
+        <image name="heart" catalog="system" width="32" height="32"/>
+        <image name="heart.fill" catalog="system" width="32" height="32"/>
+        <image name="magnifyingglass" catalog="system" width="32" height="32"/>
+        <image name="minus" catalog="system" width="32" height="32"/>
+        <image name="person" catalog="system" width="32" height="32"/>
+        <image name="plus" catalog="system" width="32" height="32"/>
+        <image name="safari" catalog="system" width="32" height="32"/>
+        <image name="square.grid.2x2" catalog="system" width="32" height="32"/>
         <namedColor name="AccentColor">
             <color red="0.55686274509803924" green="0.054901960784313725" blue="0.11764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
@@ -1306,13 +1878,16 @@
             <color red="0.98431372549019602" green="0.95686274509803926" blue="0.96078431372549022" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.2196078431372549" blue="0.23529411764705882" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

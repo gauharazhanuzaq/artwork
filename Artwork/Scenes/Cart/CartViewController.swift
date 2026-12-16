@@ -1,6 +1,5 @@
 import UIKit
 
-/// "Your art": the bag, with quantities, total and checkout.
 final class CartViewController: UIViewController {
 
     // MARK: - Outlets
@@ -36,7 +35,6 @@ final class CartViewController: UIViewController {
 
     @IBAction private func checkoutTapped(_ sender: UIButton) {
         let checkout = UIStoryboard.main.instantiate(CheckoutViewController.self)
-        // Forward: what is being ordered. Back: the placed order, through a closure.
         checkout.summary = CheckoutSummary(itemCount: store.itemCount, total: store.totalPrice)
         checkout.onOrderPlaced = { [weak self] order in
             self?.handleOrderPlaced(order)
@@ -46,6 +44,7 @@ final class CartViewController: UIViewController {
 
     private func handleOrderPlaced(_ order: Order) {
         store.removeAll()
+        ProfileStore.shared.recordOrder()
         refresh()
         showAlert(
             title: "Thank you, \(order.customerName)!",

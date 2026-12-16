@@ -1,6 +1,5 @@
 import Foundation
 
-/// Paper sizes a print can be ordered in. The order matches the segmented control.
 enum PrintSize: String, CaseIterable, Codable {
     case a5 = "A5"
     case a4 = "A4"

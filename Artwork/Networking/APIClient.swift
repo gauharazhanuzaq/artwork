@@ -1,19 +1,15 @@
 import Foundation
 
-/// A small generic wrapper around URLSession + Codable.
-/// It is a struct: it holds no state that changes, so value semantics are enough.
 struct APIClient {
 
     private let session: URLSession
     private let decoder = JSONDecoder()
-    private let timeout: TimeInterval = 15
+    private let timeout: TimeInterval = 30
 
     init(session: URLSession = .shared) {
         self.session = session
     }
 
-    /// Loads `endpoint`, decodes the JSON into `Response`,
-    /// and always calls `completion` on the main thread.
     func request<Response: Decodable>(
         _ endpoint: Endpoint,
         completion: @escaping (Result<Response, APIError>) -> Void

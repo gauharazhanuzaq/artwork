@@ -1,6 +1,5 @@
 import Foundation
 
-/// What to ask the artworks endpoint for.
 struct ArtworkQuery {
     var searchText: String?
     var type: String?
@@ -8,8 +7,6 @@ struct ArtworkQuery {
     var limit = 30
 }
 
-/// Builds URLs for the Cleveland Museum of Art Open Access API.
-/// Docs: https://openaccess-api.clevelandart.org/
 struct Endpoint {
     let path: String
     let queryItems: [URLQueryItem]

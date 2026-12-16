@@ -1,6 +1,5 @@
 import Foundation
 
-/// The art styles shown on the "Art styles" tab and the API query behind each one.
 enum ArtStyle: CaseIterable {
     case abstract
     case minimalism
@@ -48,7 +47,6 @@ enum ArtStyle: CaseIterable {
     }
 }
 
-/// The two horizontal rows on the Home screen. Raw values match the "See more" button tags.
 enum HomeSection: Int, CaseIterable {
     case curated = 0
     case newSeason = 1

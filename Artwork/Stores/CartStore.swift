@@ -1,7 +1,5 @@
 import Foundation
 
-/// The shopping bag. A class (not a struct) because every screen must see
-/// the same single bag: it has identity and shared, changing state.
 @MainActor
 final class CartStore {
 
@@ -21,7 +19,6 @@ final class CartStore {
         items.isEmpty
     }
 
-    /// Adds the item, or raises the quantity if the same artwork and size is already in the bag.
     func add(_ item: CartItem) {
         if let index = items.firstIndex(where: { $0.isSameProduct(as: item) }) {
             items[index].quantity += item.quantity
@@ -30,7 +27,6 @@ final class CartStore {
         }
     }
 
-    /// A quantity of 0 or less removes the row.
     func updateQuantity(at index: Int, to quantity: Int) {
         guard items.indices.contains(index) else { return }
         if quantity > 0 {

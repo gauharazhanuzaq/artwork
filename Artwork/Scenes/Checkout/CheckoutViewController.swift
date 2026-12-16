@@ -1,6 +1,5 @@
 import UIKit
 
-/// Modal checkout form. Sends the placed order back through `onOrderPlaced`.
 final class CheckoutViewController: UIViewController {
 
     // MARK: - Outlets
@@ -23,6 +22,7 @@ final class CheckoutViewController: UIViewController {
         super.viewDidLoad()
         summaryLabel.text = summary?.text
         paymentSegmentedControl.applySelectedTextStyle()
+        prefillFromProfile()
         errorLabel.isHidden = true
     }
 
@@ -61,10 +61,17 @@ final class CheckoutViewController: UIViewController {
 
     // MARK: - Private
 
+    private func prefillFromProfile() {
+        let profile = ProfileStore.shared.profile
+        nameTextField.text = profile.name
+        addressTextField.text = profile.address
+    }
+
     private func showError(_ message: String, focus textField: UITextField) {
+        // Focus first: becoming first responder hides the old error (textFieldDidBeginEditing).
+        textField.becomeFirstResponder()
         errorLabel.text = message
         errorLabel.isHidden = false
-        textField.becomeFirstResponder()
     }
 }
 

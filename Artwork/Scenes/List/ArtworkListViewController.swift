@@ -1,6 +1,5 @@
 import UIKit
 
-/// A vertical list of artworks: one art style, a "See more" section, or the favorites.
 final class ArtworkListViewController: StatefulViewController {
 
     enum Source {
@@ -21,7 +20,6 @@ final class ArtworkListViewController: StatefulViewController {
 
     // MARK: - Properties
 
-    /// Set by the previous screen before this one is shown (data passed forward).
     var source: Source = .favorites
 
     private let service: ArtworkServicing = ArtworkService()
@@ -38,7 +36,6 @@ final class ArtworkListViewController: StatefulViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        // Hearts may have changed on another screen.
         favoritesDidChange()
     }
 

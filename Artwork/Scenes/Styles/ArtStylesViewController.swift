@@ -1,6 +1,5 @@
 import UIKit
 
-/// "Art styles" tab: a searchable list of styles. Tapping one opens its artworks.
 final class ArtStylesViewController: UIViewController {
 
     private enum Segue {

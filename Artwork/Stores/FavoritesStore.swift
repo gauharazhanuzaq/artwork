@@ -1,7 +1,5 @@
 import Foundation
 
-/// Saved artworks, kept in UserDefaults so they survive a relaunch.
-/// A class for the same reason as CartStore: one shared list for the whole app.
 @MainActor
 final class FavoritesStore {
 
@@ -26,7 +24,6 @@ final class FavoritesStore {
         artworks.contains { $0.id == artwork.id }
     }
 
-    /// Returns true when the artwork is a favorite after the call.
     @discardableResult
     func toggle(_ artwork: Artwork) -> Bool {
         if let index = artworks.firstIndex(where: { $0.id == artwork.id }) {
